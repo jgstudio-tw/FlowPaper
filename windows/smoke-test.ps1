@@ -11,28 +11,40 @@ function Save-Screenshot($name) {
     $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
     $graphics.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
     $bitmap.Save("$Output/$name.png")
-    # 取樣計算顏色數，純色畫面代表沒有成功繪製
-    $colors = [System.Collections.Generic.HashSet[int]]::new()
+    $samples = [System.Collections.Generic.List[int]]::new()
     for ($x = 0; $x -lt $bounds.Width; $x += 16) {
-        for ($y = 0; $y -lt $bounds.Height; $y += 16) { [void]$colors.Add($bitmap.GetPixel($x, $y).ToArgb()) }
+        for ($y = 0; $y -lt $bounds.Height; $y += 16) { $samples.Add($bitmap.GetPixel($x, $y).ToArgb()) }
     }
-    Write-Host "$name：$($colors.Count) 種顏色"
-    return $colors.Count
+    return , $samples
+}
+
+# 兩張擷圖中不同取樣點的比例
+function Compare-Screenshots($a, $b) {
+    $changed = 0
+    for ($i = 0; $i -lt $a.Count; $i++) { if ($a[$i] -ne $b[$i]) { $changed++ } }
+    return $changed / $a.Count
 }
 
 $shell = New-Object -ComObject Shell.Application
 $shell.MinimizeAll()
 Start-Sleep 2
-Save-Screenshot "0-before" | Out-Null
+$before = Save-Screenshot "0-before"
 $process = Start-Process $Exe -PassThru
 Start-Sleep 25
 if ($process.HasExited) { throw "App 啟動後就結束了，代碼 $($process.ExitCode)" }
 Save-Screenshot "1-settings" | Out-Null
 $shell.MinimizeAll()
 Start-Sleep 5
-$colors = Save-Screenshot "2-wallpaper"
+$first = Save-Screenshot "2-wallpaper"
+Start-Sleep 3
+$second = Save-Screenshot "3-wallpaper-later"
+$replaced = Compare-Screenshots $before $first
+$moving = Compare-Screenshots $first $second
+$colors = [System.Collections.Generic.HashSet[int]]::new($first).Count
+Write-Host "取代原桌布：$($replaced.ToString('P0'))，3 秒後變化：$($moving.ToString('P0'))，顏色數：$colors"
 $run = (Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run").FlowPaper
 Write-Host "自動啟動：$run"
 Stop-Process -Id $process.Id
 if (-not $run) { throw "沒有註冊自動啟動" }
-if ($colors -lt 100) { throw "桌布似乎沒有畫面" }
+if ($replaced -lt 0.6 -or $colors -lt 100) { throw "桌布沒有顯示在桌面上" }
+if ($moving -lt 0.05) { throw "桌布沒有在動" }
