@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>FlowPaper</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas, video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  [hidden] { display: none; }
+</style>
+<canvas hidden></canvas>
+<video loop muted playsinline hidden></video>
+<script src="scenes.js"></script>
+<script src="renderer.js"></script>
+<script>
+'use strict';
+const canvas = document.querySelector('canvas');
+const video = document.querySelector('video');
+let state = null;
+let current = null;
+let gl = null;
+
+const ticker = new Ticker(draw);
+
+function draw() {
+  if (!state || !gl || canvas.hidden) return;
+  const width = innerWidth * devicePixelRatio;
+  const scale = state.highResolutionScenes ? 1 : Math.min(1, 1920 / width);
+  gl.draw(current.slice(6), ticker.time,
+    Math.max(1, Math.round(width * scale)),
+    Math.max(1, Math.round(innerHeight * devicePixelRatio * scale)));
+}
+
+function apply(next) {
+  state = next;
+  const isVideo = state.wallpaper.startsWith('video:');
+  if (state.wallpaper !== current) {
+    current = state.wallpaper;
+    canvas.hidden = isVideo;
+    video.hidden = !isVideo;
+    if (isVideo) {
+      video.src = videoURL(current.slice(6));
+    } else {
+      video.removeAttribute('src');
+      video.load();
+      gl ??= new SceneGL(canvas);
+    }
+  }
+  video.style.objectFit = { fill: 'cover', fit: 'contain', stretch: 'fill' }[state.scaling];
+  video.muted = state.isMuted;
+  video.volume = state.volume;
+  ticker.fps = state.framesPerSecond;
+  ticker.playing = !isVideo && !state.paused;
+  if (isVideo) {
+    if (state.paused) video.pause(); else video.play().catch(() => {});
+  } else {
+    draw(); // 暫停時仍顯示一張靜止畫面
+  }
+}
+
+addEventListener('resize', draw);
+canvas.addEventListener('webglcontextrestored', () => setTimeout(draw));
+chrome.webview.addEventListener('message', event => apply(event.data));
+chrome.webview.postMessage({ type: 'ready' });
+</script>

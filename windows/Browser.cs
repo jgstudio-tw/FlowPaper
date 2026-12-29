@@ -1,0 +1,39 @@
+using System.Text.Json.Nodes;
+using Microsoft.Web.WebView2.Core;
+using Microsoft.Web.WebView2.WinForms;
+
+namespace FlowPaper;
+
+/// <summary>建立共用同一個瀏覽器程序的 WebView2。</summary>
+internal static class Browser
+{
+    private const string AppHost = "app.flowpaper.example";
+    private static Task<CoreWebView2Environment>? environment;
+
+    public static async Task LoadAsync(WebView2 view, string page)
+    {
+        environment ??= CoreWebView2Environment.CreateAsync(null, Storage.Browser, new CoreWebView2EnvironmentOptions
+        {
+            // 桌布永遠在其他視窗後方，不能讓瀏覽器自行判定被遮住而停止繪製；暫停由 App 控制。
+            AdditionalBrowserArguments = "--autoplay-policy=no-user-gesture-required --disable-features=CalculateNativeWinOcclusion",
+        });
+        view.DefaultBackgroundColor = Color.Black;
+        await view.EnsureCoreWebView2Async(await environment);
+
+        var core = view.CoreWebView2;
+        core.SetVirtualHostNameToFolderMapping(AppHost, Storage.Web, CoreWebView2HostResourceAccessKind.DenyCors);
+        core.SetVirtualHostNameToFolderMapping("videos.flowpaper.example", Storage.Videos, CoreWebView2HostResourceAccessKind.DenyCors);
+        core.Settings.AreDefaultContextMenusEnabled = false;
+        core.Settings.AreBrowserAcceleratorKeysEnabled = false;
+        core.Settings.AreDevToolsEnabled = false;
+        core.Settings.IsStatusBarEnabled = false;
+        core.Settings.IsZoomControlEnabled = false;
+        // 只顯示 App 自己的頁面。
+        core.NavigationStarting += (_, e) => e.Cancel = !e.Uri.StartsWith($"https://{AppHost}/");
+        core.NewWindowRequested += (_, e) => e.Handled = true;
+        core.Navigate($"https://{AppHost}/{page}");
+    }
+
+    public static void Post(this WebView2 view, JsonObject message) =>
+        view.CoreWebView2?.PostWebMessageAsJson(message.ToJsonString());
+}
