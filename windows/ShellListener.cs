@@ -3,8 +3,9 @@ using static FlowPaper.Native;
 
 namespace FlowPaper;
 
-/// <summary>隱藏視窗，接收檔案總管重啟、螢幕開關與「再次開啟 App」的訊息。</summary>
-internal sealed class ShellListener : Form
+/// <summary>隱藏視窗，接收檔案總管重啟、螢幕開關與「再次開啟 App」的訊息。
+/// 不用 Form：它的隱藏視窗有擁有者，收不到系統廣播。</summary>
+internal sealed class ShellListener : NativeWindow, IDisposable
 {
     public static readonly uint ShowMessage = RegisterWindowMessageW("FlowPaper.ShowSettings");
     private static readonly uint TaskbarCreatedMessage = RegisterWindowMessageW("TaskbarCreated");
@@ -15,10 +16,12 @@ internal sealed class ShellListener : Form
 
     public ShellListener()
     {
-        ShowInTaskbar = false;
+        CreateHandle(new CreateParams { Caption = "FlowPaper" });
         var setting = GUID_CONSOLE_DISPLAY_STATE;
         RegisterPowerSettingNotification(Handle, ref setting, 0);
     }
+
+    public void Dispose() => DestroyHandle();
 
     protected override void WndProc(ref Message m)
     {

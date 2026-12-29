@@ -45,6 +45,23 @@ Write-Host "取代原桌布：$($replaced.ToString('P0'))，3 秒後變化：$($
 $run = (Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run").FlowPaper
 Write-Host "自動啟動：$run"
 Stop-Process -Id $process.Id
+
+# 背景啟動時不顯示視窗；再次執行時應由原本的程序顯示設定
+Start-Sleep 2
+$process = Start-Process $Exe -ArgumentList "--background" -PassThru
+Start-Sleep 8
+$process.Refresh()
+$quiet = $process.MainWindowHandle -eq 0
+Start-Process $Exe -Wait
+Start-Sleep 6
+$process.Refresh()
+$shown = $process.MainWindowHandle -ne 0
+Save-Screenshot "4-second-launch" | Out-Null
+Write-Host "背景啟動不顯示視窗：$quiet，再次執行顯示設定：$shown"
+Stop-Process -Id $process.Id
+
+if (-not $quiet) { throw "背景啟動時不應顯示視窗" }
+if (-not $shown) { throw "再次執行時沒有顯示設定" }
 if (-not $run) { throw "沒有註冊自動啟動" }
 if ($replaced -lt 0.6 -or $colors -lt 100) { throw "桌布沒有顯示在桌面上" }
 if ($moving -lt 0.05) { throw "桌布沒有在動" }
