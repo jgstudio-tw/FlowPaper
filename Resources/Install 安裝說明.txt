@@ -1,0 +1,29 @@
+Installing FlowPaper (requires macOS 13 or later)
+
+1. Drag FlowPaper onto the Applications folder next to it.
+2. Open FlowPaper from Applications.
+
+The first time, macOS may say it can't verify the developer, because this app
+is not notarized by Apple. If you trust where you got this file:
+
+1. Close the warning. Don't choose "Move to Trash".
+2. Open System Settings > Privacy & Security and scroll down to Security.
+3. Click "Open Anyway" next to FlowPaper and enter your password.
+
+You only need to do this once. FlowPaper's icon then appears in the menu bar.
+
+----------------------------------------
+
+FlowPaper 安裝說明（需要 macOS 13 或更新版本）
+
+1. 把 FlowPaper 拖到旁邊的 Applications（應用程式）資料夾。
+2. 從「應用程式」打開 FlowPaper。
+
+第一次打開時，macOS 可能會說無法驗證開發者，因為這個 App 沒有經過 Apple 公證。
+如果你信任提供這個檔案的人：
+
+1. 先關閉警告視窗，不要按「移到垃圾桶」。
+2. 打開「系統設定 > 隱私權與安全性」，捲到「安全性」。
+3. 在 FlowPaper 那一行按「強制打開」，再輸入密碼確認。
+
+這個步驟只需要做一次。打開後，選單列會出現 FlowPaper 的圖示。
