@@ -21,6 +21,8 @@ internal static class Program
         }
 
         ApplicationConfiguration.Initialize();
+        // 背景執行的 App 不該跳出技術性的錯誤視窗，改為記錄下來。
+        Application.ThreadException += (_, e) => Log.Write(e.Exception);
         Storage.Prepare();
         var isFirstLaunch = Autostart.Initialize();
         // 手動開啟時顯示設定，登入時自動啟動則安靜地在背景執行。

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.Web.WebView2.Core;
@@ -20,6 +21,7 @@ internal sealed class App : ApplicationContext
     private SettingsWindow? settingsWindow;
     private List<Screen> screens = [];
     private HashSet<string> covered = [];
+    private int failedStarts;
     private bool userPaused, sessionLocked, displayOff, importing, rebuildScheduled, exiting;
 
     public App(bool showSettings)
@@ -66,7 +68,7 @@ internal sealed class App : ApplicationContext
 
     private void Rebuild()
     {
-        foreach (var window in windows.Values) window.Dispose();
+        foreach (var window in windows.Values) DisposeQuietly(window);
         windows.Clear();
         screens = [.. Screen.AllScreens.OrderByDescending(screen => screen.Primary).ThenBy(screen => screen.Bounds.X)];
         foreach (var screen in screens)
@@ -77,7 +79,7 @@ internal sealed class App : ApplicationContext
             if (!Desktop.Attach(window.Handle, screen.Bounds))
             {
                 // 開機時檔案總管可能還沒就緒，不讓桌布蓋住其他視窗，稍後重試。
-                window.Dispose();
+                DisposeQuietly(window);
                 windows.Remove(screen.DeviceName);
                 ScheduleRebuild();
                 continue;
@@ -88,11 +90,25 @@ internal sealed class App : ApplicationContext
         Refresh();
     }
 
+    // 檔案總管重啟時視窗已被系統銷毀，WebView2 釋放時可能丟出例外。
+    private static void DisposeQuietly(WallpaperWindow window)
+    {
+        try
+        {
+            window.Dispose();
+        }
+        catch (Exception e) when (e is COMException or InvalidOperationException)
+        {
+            Log.Write(e);
+        }
+    }
+
     private async void Start(Func<Task> start)
     {
         try
         {
             await start();
+            failedStarts = 0;
         }
         catch (WebView2RuntimeNotFoundException)
         {
@@ -105,7 +121,15 @@ internal sealed class App : ApplicationContext
         }
         catch (Exception e) when (e is ObjectDisposedException or OperationCanceledException or InvalidOperationException)
         {
-            // 載入途中視窗已關閉或重建
+            Log.Write(e); // 載入途中視窗已關閉或重建
+        }
+        catch (COMException e)
+        {
+            // 瀏覽器程序已失效（例如隨檔案總管重啟而結束），換新的環境再試，連續失敗就停止。
+            Log.Write(e);
+            Browser.Reset();
+            settingsWindow?.Close();
+            if (++failedStarts <= 5) ScheduleRebuild();
         }
     }
 
@@ -308,7 +332,7 @@ internal sealed class App : ApplicationContext
         tray.Visible = false;
         tray.Dispose();
         settingsWindow?.Dispose();
-        foreach (var window in windows.Values) window.Dispose();
+        foreach (var window in windows.Values) DisposeQuietly(window);
         listener.Dispose();
         Desktop.Repaint();
         base.ExitThreadCore();

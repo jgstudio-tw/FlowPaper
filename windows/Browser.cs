@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using System.Text.Json.Nodes;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
@@ -34,6 +35,19 @@ internal static class Browser
         core.Navigate($"https://{AppHost}/{page}");
     }
 
-    public static void Post(this WebView2 view, JsonObject message) =>
-        view.CoreWebView2?.PostWebMessageAsJson(message.ToJsonString());
+    /// <summary>瀏覽器程序結束後，舊的環境不能再用，下次載入時重新建立。</summary>
+    public static void Reset() => environment = null;
+
+    public static void Post(this WebView2 view, JsonObject message)
+    {
+        try
+        {
+            view.CoreWebView2?.PostWebMessageAsJson(message.ToJsonString());
+        }
+        catch (Exception e) when (e is InvalidOperationException or COMException)
+        {
+            // 視窗剛被銷毀（例如檔案總管重啟），重建後會再送出一次狀態
+            Log.Write(e);
+        }
+    }
 }

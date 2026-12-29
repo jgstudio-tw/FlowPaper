@@ -14,6 +14,7 @@ internal static class Storage
     public static readonly string Videos = Path.Combine(Root, "Videos");
     public static readonly string Browser = Path.Combine(Root, "WebView2");
     public static readonly string Web = Path.Combine(Root, "Web");
+    public static readonly string LogFile = Path.Combine(Root, "error.log");
     public static readonly string SettingsFile = Path.Combine(Root, "settings.json");
 
     /// <summary>建立資料夾，並把內嵌的網頁檔案寫到磁碟供 WebView2 讀取。</summary>
@@ -34,6 +35,26 @@ internal static class Storage
     {
         using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("FlowPaper.ico")!;
         return new Icon(stream);
+    }
+}
+
+/// <summary>錯誤紀錄，存放在 %LocalAppData%\FlowPaper\error.log。</summary>
+internal static class Log
+{
+    private const long MaximumSize = 1_000_000;
+
+    public static void Write(Exception exception)
+    {
+        try
+        {
+            var file = new FileInfo(Storage.LogFile);
+            if (file.Exists && file.Length > MaximumSize) file.Delete();
+            File.AppendAllText(Storage.LogFile, $"{DateTime.Now:O} {Storage.Version}\n{exception}\n\n");
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            // 紀錄失敗不影響 App
+        }
     }
 }
 
