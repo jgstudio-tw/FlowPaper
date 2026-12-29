@@ -63,7 +63,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: windows
-      - run: gh release create "$GITHUB_REF_NAME" ./*.dmg ./*.exe --title "FlowPaper $GITHUB_REF_NAME" --generate-notes
+      # 從 GitHub 網頁發佈時版本已經存在，只需附上檔案。
+      - run: |
+          gh release view "$GITHUB_REF_NAME" ||
+            gh release create "$GITHUB_REF_NAME" --title "FlowPaper $GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" ./*.dmg ./*.exe --clobber
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
