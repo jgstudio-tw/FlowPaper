@@ -4,7 +4,7 @@
 
 **Mac 與 Windows 的動態桌布 · Live wallpapers for Mac and Windows**
 
-### [⬇ 下載 Download](https://github.com/jgstudio-tw/FlowPaper/releases/latest)
+### [⬇ Windows 下載 Download](https://github.com/jgstudio-tw/FlowPaper/actions/runs/52469157436/artifacts/18121848696) · [⬇ Mac 下載 Download](https://github.com/jgstudio-tw/FlowPaper/releases/latest)
 
 [中文說明](#中文說明) · [English](#english)
 
@@ -29,12 +29,14 @@ FlowPaper 讓你的桌面動起來。可以選擇內建的六個動態場景，�
 
 ### 下載
 
-到 [Releases 頁面](https://github.com/jgstudio-tw/FlowPaper/releases/latest)，依你的電腦下載一個檔案。不需要安裝任何開發工具。
+依你的電腦點選下載。不需要安裝任何開發工具。
 
 | 你的電腦 | 下載檔案 | 系統需求 |
 |---|---|---|
-| Mac | `FlowPaper-版本.dmg` | macOS 13 以上，Apple Silicon 或 Intel |
-| Windows | `FlowPaper-版本-windows-x64.exe` | Windows 10 或 11（64 位元） |
+| Mac | [Releases 頁面](https://github.com/jgstudio-tw/FlowPaper/releases/latest)的 `FlowPaper-版本.dmg` | macOS 13 以上，Apple Silicon 或 Intel |
+| Windows | [**windows.zip**](https://github.com/jgstudio-tw/FlowPaper/actions/runs/52469157436/artifacts/18121848696) | Windows 10 或 11（64 位元） |
+
+> 下載 windows.zip 前需要先登入 GitHub，否則會看到 404 頁面。
 
 ### 在 Mac 上安裝
 
@@ -52,8 +54,9 @@ FlowPaper 讓你的桌面動起來。可以選擇內建的六個動態場景，�
 
 FlowPaper 是免安裝的單一執行檔。
 
-1. 把下載的 `.exe` 移到你想長期存放的位置，例如「文件」資料夾。
-2. 按兩下執行，右下角的系統匣會出現它的圖示。
+1. 在下載的 `windows.zip` 上按右鍵，選「解壓縮全部」。
+2. 把裡面的 `FlowPaper-1.2.0-windows-x64.exe` 移到你想長期存放的位置，例如「文件」資料夾。
+3. 按兩下執行，右下角的系統匣會出現它的圖示。
 
 **出現「Windows 已保護您的電腦」？** 因為執行檔沒有付費的數位簽章。按「其他資訊」，再按「仍要執行」。
 
@@ -94,12 +97,14 @@ FlowPaper brings your desktop to life. Pick one of six built-in animated scenes,
 
 ### Download
 
-Go to the [Releases page](https://github.com/jgstudio-tw/FlowPaper/releases/latest) and download the file for your computer. You don't need any developer tools.
+Choose the file for your computer. You don't need any developer tools.
 
 | Your computer | File | Requirements |
 |---|---|---|
-| Mac | `FlowPaper-version.dmg` | macOS 13 or later, Apple silicon or Intel |
-| Windows | `FlowPaper-version-windows-x64.exe` | Windows 10 or 11 (64-bit) |
+| Mac | `FlowPaper-version.dmg` on the [Releases page](https://github.com/jgstudio-tw/FlowPaper/releases/latest) | macOS 13 or later, Apple silicon or Intel |
+| Windows | [**windows.zip**](https://github.com/jgstudio-tw/FlowPaper/actions/runs/52469157436/artifacts/18121848696) | Windows 10 or 11 (64-bit) |
+
+> Sign in to GitHub before downloading windows.zip, or you will see a 404 page.
 
 ### Install on Mac
 
@@ -117,8 +122,9 @@ Go to the [Releases page](https://github.com/jgstudio-tw/FlowPaper/releases/late
 
 FlowPaper is a single file with no installer.
 
-1. Move the `.exe` somewhere you plan to keep it, such as your Documents folder.
-2. Double-click it. Its icon appears in the system tray at the bottom right.
+1. Right-click the downloaded `windows.zip` and choose **Extract All**.
+2. Move `FlowPaper-1.2.0-windows-x64.exe` from it to somewhere you plan to keep it, such as your Documents folder.
+3. Double-click it. Its icon appears in the system tray at the bottom right.
 
 **"Windows protected your PC"?** The file doesn't have a paid code-signing certificate. Click **More info**, then **Run anyway**.
 
