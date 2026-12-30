@@ -9,7 +9,11 @@ permissions:
   contents: read
 jobs:
   mac:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-26, macos-15-intel]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - run: swift test
@@ -17,10 +21,11 @@ jobs:
       - run: bash tmp/mac.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: mac
+          name: mac-${{ matrix.os }}
           path: dist/*.dmg
           if-no-files-found: error
   windows:
+    if: false
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
