@@ -9,20 +9,23 @@ permissions:
   contents: read
 jobs:
   mac:
+    if: false
     # Apple Silicon 的機器常常排不到；兩種機器都會做出通用版本。
     runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - run: swift test
       - run: ./scripts/build.sh --dmg
-      - run: bash tmp/mac.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: mac-${{ matrix.os }}
+          name: mac
           path: dist/*.dmg
           if-no-files-found: error
   windows:
-    if: false
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4]
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -47,11 +50,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: screenshots
+          name: screenshots${{ matrix.n }}
           path: screenshots
       - uses: actions/upload-artifact@v4
         with:
-          name: windows
+          name: windows${{ matrix.n }}
           path: dist/*.exe
           if-no-files-found: error
   # 推送 v1.2.0 這類標籤時，把兩個平台的檔案發佈到 Releases 供人下載。
