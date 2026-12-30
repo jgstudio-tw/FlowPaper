@@ -87,6 +87,7 @@ final class WallpaperController {
             surface.content?.tearDown()
             surface.window.close()
         }
+        if let m = displays.first { displays.append(DisplayInfo(id: "fake", name: "Side Display", frame: CGRect(x: m.frame.maxX, y: 200, width: 1200, height: 1920))) }
         if model.displays != displays { model.displays = displays }
         updateContents()
     }
