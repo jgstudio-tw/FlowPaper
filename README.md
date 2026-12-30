@@ -6,7 +6,7 @@
 
 **Mac 與 Windows 的動態桌布 · Live wallpapers for Mac and Windows**
 
-### [⬇ Windows 下載 Download](https://github.com/jgstudio-tw/FlowPaper/actions/runs/52778506361/artifacts/18251628539) · [⬇ Mac 下載 Download](https://github.com/jgstudio-tw/FlowPaper/releases/latest)
+### [⬇ Windows 下載 Download](https://github.com/jgstudio-tw/FlowPaper/actions/runs/52790462427/artifacts/18258320083) · [⬇ Mac 下載 Download](https://github.com/jgstudio-tw/FlowPaper/releases/latest)
 
 [中文說明](#中文說明) · [English](#english)
 
@@ -36,7 +36,7 @@ JG Studio Live Wallpaper 讓你的桌面動起來。可以選擇內建的六個�
 | 你的電腦 | 下載檔案 | 系統需求 |
 |---|---|---|
 | Mac | [Releases 頁面](https://github.com/jgstudio-tw/FlowPaper/releases/latest)的 `JG-Studio-Live-Wallpaper-mac.dmg` | macOS 13 以上，Apple Silicon 或 Intel |
-| Windows | [**windows.zip**](https://github.com/jgstudio-tw/FlowPaper/actions/runs/52778506361/artifacts/18251628539) | Windows 10 或 11（64 位元） |
+| Windows | [**windows.zip**](https://github.com/jgstudio-tw/FlowPaper/actions/runs/52790462427/artifacts/18258320083) | Windows 10 或 11（64 位元） |
 
 > 下載 windows.zip 前需要先登入 GitHub，否則會看到 404 頁面。
 
@@ -106,7 +106,7 @@ Choose the file for your computer. You don't need any developer tools.
 | Your computer | File | Requirements |
 |---|---|---|
 | Mac | `JG-Studio-Live-Wallpaper-mac.dmg` on the [Releases page](https://github.com/jgstudio-tw/FlowPaper/releases/latest) | macOS 13 or later, Apple silicon or Intel |
-| Windows | [**windows.zip**](https://github.com/jgstudio-tw/FlowPaper/actions/runs/52778506361/artifacts/18251628539) | Windows 10 or 11 (64-bit) |
+| Windows | [**windows.zip**](https://github.com/jgstudio-tw/FlowPaper/actions/runs/52790462427/artifacts/18258320083) | Windows 10 or 11 (64-bit) |
 
 > Sign in to GitHub before downloading windows.zip, or you will see a 404 page.
 
@@ -168,7 +168,7 @@ JG Studio Live Wallpaper is a single file with no installer.
 
 - The scenes in `Sources/JGLiveWallpaperCore/Scenes.swift` and the translations in `Resources/*.lproj` are the source for both platforms. After changing them, run `python3 scripts/export_web.py` to update the Windows version.
 - 修改場景或翻譯後，執行 `python3 scripts/export_web.py` 同步到 Windows 版。
-- Pushing a tag such as `v1.3.0` makes GitHub Actions build both apps and publish a release.
+- Pushing a tag such as `v1.4.0` makes GitHub Actions build both apps and publish a release.
 - To sign and notarize the Mac app, see the notes at the top of `scripts/build.sh`.
 
 </details>
