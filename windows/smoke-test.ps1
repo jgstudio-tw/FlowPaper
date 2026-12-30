@@ -30,6 +30,7 @@ $runKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
 New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\FlowPaper\Videos" | Out-Null
 Set-Content "$env:LOCALAPPDATA\FlowPaper\Videos\old.mp4" "old"
 New-Item "HKCU:\Software\FlowPaper" -Force | Out-Null
+if (-not (Test-Path $runKey)) { New-Item $runKey | Out-Null }
 Set-ItemProperty $runKey FlowPaper "old.exe"
 
 $shell = New-Object -ComObject Shell.Application
@@ -42,12 +43,19 @@ if ($process.HasExited) { throw "App 啟動後就結束了，代碼 $($process.E
 Save-Screenshot "1-settings" | Out-Null
 $shell.MinimizeAll()
 Start-Sleep 5
-$first = Save-Screenshot "2-wallpaper"
+# 測試機第一次載入瀏覽器元件的時間差很多，等到桌布出現（最多 60 秒）
+for ($waited = 0; $waited -le 60; $waited += 3) {
+    $first = Save-Screenshot "2-wallpaper"
+    $colors = [System.Collections.Generic.HashSet[int]]::new($first).Count
+    Write-Host "等待 $waited 秒：顏色數 $colors"
+    if ($colors -ge 100) { break }
+    Copy-Item "$Output/2-wallpaper.png" "$Output/2-loading-$waited.png"
+    Start-Sleep 3
+}
 Start-Sleep 3
 $second = Save-Screenshot "3-wallpaper-later"
 $replaced = Compare-Screenshots $before $first
 $moving = Compare-Screenshots $first $second
-$colors = [System.Collections.Generic.HashSet[int]]::new($first).Count
 Write-Host "取代原桌布：$($replaced.ToString('P0'))，3 秒後變化：$($moving.ToString('P0'))，顏色數：$colors"
 $run = (Get-ItemProperty $runKey).JGLiveWallpaper
 $migrated = (Test-Path "$env:LOCALAPPDATA\JG Studio Live Wallpaper\Videos\old.mp4") -and -not (Get-ItemProperty $runKey).FlowPaper
