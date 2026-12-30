@@ -73,7 +73,7 @@ final class WallpaperController {
         var displays: [DisplayInfo] = []
         for screen in NSScreen.screens {
             guard let id = Self.identifier(of: screen), !displays.contains(where: { $0.id == id }) else { continue }
-            displays.append(DisplayInfo(id: id, name: screen.localizedName))
+            displays.append(DisplayInfo(id: id, name: screen.localizedName, frame: screen.frame))
             if let window = surfaces[id]?.window {
                 window.setFrame(screen.frame, display: true)
             } else {

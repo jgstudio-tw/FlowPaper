@@ -7,6 +7,7 @@ import UniformTypeIdentifiers
 struct DisplayInfo: Identifiable, Equatable {
     let id: String
     let name: String
+    let frame: CGRect
 }
 
 /// App 的唯一狀態來源：設定、影片庫、螢幕清單與系統狀態。

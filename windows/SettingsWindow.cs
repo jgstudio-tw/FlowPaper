@@ -8,6 +8,7 @@ namespace JGLiveWallpaper;
 internal sealed class SettingsWindow : Form
 {
     private readonly App app;
+    private bool fitted;
     private readonly WebView2 view = new() { Dock = DockStyle.Fill };
 
     public SettingsWindow(App app, Icon icon)
@@ -15,12 +16,28 @@ internal sealed class SettingsWindow : Form
         this.app = app;
         Text = "JG Studio Live Wallpaper";
         Icon = icon;
-        AutoScaleMode = AutoScaleMode.Dpi;
-        AutoScaleDimensions = new SizeF(96, 96);
-        ClientSize = new Size(1000, 700);
-        MinimumSize = new Size(760, 520);
-        StartPosition = FormStartPosition.CenterScreen;
+        AutoScaleMode = AutoScaleMode.None; // 大小由 FitToScreen 依螢幕與縮放比例決定
+        StartPosition = FormStartPosition.Manual;
+        Location = Screen.FromPoint(Cursor.Position).WorkingArea.Location;
         Controls.Add(view);
+    }
+
+    protected override void OnHandleCreated(EventArgs e)
+    {
+        base.OnHandleCreated(e);
+        if (!fitted) FitToScreen();
+        fitted = true;
+    }
+
+    /// <summary>在滑鼠所在的螢幕中央開啟，大小約為可用範圍的八成，不小於 1100 × 760（依縮放比例放大）。</summary>
+    private void FitToScreen()
+    {
+        var area = Screen.FromHandle(Handle).WorkingArea;
+        int Length(int available, int minimum) =>
+            Math.Min(available, Math.Max(available * 4 / 5, LogicalToDeviceUnits(minimum)));
+        var size = new Size(Length(area.Width, 1100), Length(area.Height, 760));
+        MinimumSize = new Size(Math.Min(size.Width, LogicalToDeviceUnits(760)), Math.Min(size.Height, LogicalToDeviceUnits(520)));
+        Bounds = new Rectangle(area.X + (area.Width - size.Width) / 2, area.Y + (area.Height - size.Height) / 2, size.Width, size.Height);
     }
 
     public async Task StartAsync()

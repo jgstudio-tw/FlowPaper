@@ -8,7 +8,6 @@
 "內建場景" = "Escenas integradas";
 "我的影片" = "Mis vídeos";
 "移到垃圾桶" = "Trasladar a la papelera";
-"套用到" = "Aplicar a";
 "所有螢幕" = "Todas las pantallas";
 "目前桌布" = "Fondo actual";
 "匯入中…" = "Importando…";
@@ -63,3 +62,8 @@
 "流光絲綢" = "Seda fluida";
 "城市夜雨" = "Lluvia en la ciudad";
 "螢火山谷" = "Valle de luciérnagas";
+"正在設定：%@" = "Configurando: %@";
+"在下方選一張桌布，只會更換這個螢幕。" = "Elige un fondo abajo para cambiar solo esta pantalla.";
+"在下方選一張桌布，會套用到所有螢幕。點一下螢幕可以單獨設定。" = "Elige un fondo abajo para usarlo en todas las pantallas, o haz clic en una para cambiar solo esa.";
+"選取所有螢幕" = "Seleccionar todas las pantallas";
+"全部螢幕都用這張" = "Usar en todas las pantallas";
