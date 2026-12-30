@@ -3,7 +3,7 @@ using System.Text.Json.Nodes;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-namespace FlowPaper;
+namespace JGLiveWallpaper;
 
 internal sealed class SettingsWindow : Form
 {
@@ -13,7 +13,7 @@ internal sealed class SettingsWindow : Form
     public SettingsWindow(App app, Icon icon)
     {
         this.app = app;
-        Text = "FlowPaper";
+        Text = "JG Studio Live Wallpaper";
         Icon = icon;
         AutoScaleMode = AutoScaleMode.Dpi;
         AutoScaleDimensions = new SizeF(96, 96);

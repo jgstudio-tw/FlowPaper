@@ -7,6 +7,7 @@ enum Main {
 
     @MainActor static func main() {
         let app = NSApplication.shared
+        LegacyVersion.migrate()
         let appDelegate = AppDelegate()
         delegate = appDelegate
         app.delegate = appDelegate

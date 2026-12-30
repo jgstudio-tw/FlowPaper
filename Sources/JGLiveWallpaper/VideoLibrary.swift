@@ -1,6 +1,6 @@
 import AVFoundation
 import AppKit
-import FlowPaperCore
+import JGLiveWallpaperCore
 
 /// 影片複製到 App 自己的資料夾：原檔移動或刪除後仍可播放，也不必反覆要求資料夾權限。
 /// 在同一個 APFS 磁碟上，複製是即時且不佔額外空間的。
@@ -17,7 +17,7 @@ enum VideoLibrary {
 
     static let folder = FileManager.default
         .urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        .appendingPathComponent("FlowPaper/Videos", isDirectory: true)
+        .appendingPathComponent("JG Studio Live Wallpaper/Videos", isDirectory: true)
 
     static func url(for fileName: String) -> URL {
         folder.appendingPathComponent(fileName, isDirectory: false)

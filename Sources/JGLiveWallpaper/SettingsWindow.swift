@@ -1,5 +1,5 @@
 import AppKit
-import FlowPaperCore
+import JGLiveWallpaperCore
 import SwiftUI
 
 @MainActor
@@ -14,7 +14,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         model.reloadVideos()
         if window == nil {
             let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(model: model)))
-            window.title = "FlowPaper"
+            window.title = "JG Studio Live Wallpaper"
             window.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
             window.titlebarAppearsTransparent = true
             window.titleVisibility = .hidden

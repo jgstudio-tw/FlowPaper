@@ -1,6 +1,6 @@
 import AppKit
 import Combine
-import FlowPaperCore
+import JGLiveWallpaperCore
 import ServiceManagement
 import UniformTypeIdentifiers
 
@@ -157,7 +157,7 @@ final class AppModel: ObservableObject {
         do {
             try SMAppService.mainApp.register()
         } catch {
-            NSLog("FlowPaper：無法註冊登入項目：%@", error.localizedDescription)
+            NSLog("JGLiveWallpaper：無法註冊登入項目：%@", error.localizedDescription)
         }
         refreshLoginItem()
     }

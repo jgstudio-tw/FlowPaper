@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace FlowPaper;
+namespace JGLiveWallpaper;
 
 internal static class Native
 {

@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace FlowPaper;
+namespace JGLiveWallpaper;
 
 /// <summary>使用者設定。欄位名稱與網頁端及 Mac 版一致。</summary>
 internal sealed class Settings

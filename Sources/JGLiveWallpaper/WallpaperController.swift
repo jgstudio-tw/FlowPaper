@@ -1,7 +1,7 @@
 import AppKit
 import ColorSync
 import Combine
-import FlowPaperCore
+import JGLiveWallpaperCore
 
 /// 可放在桌面上的動態內容（影片或場景）。
 @MainActor

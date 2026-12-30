@@ -1,6 +1,6 @@
 using Microsoft.VisualBasic.FileIO;
 
-namespace FlowPaper;
+namespace JGLiveWallpaper;
 
 /// <summary>影片會複製到 App 自己的資料夾，原檔移動或刪除後仍可播放。</summary>
 internal static class VideoLibrary

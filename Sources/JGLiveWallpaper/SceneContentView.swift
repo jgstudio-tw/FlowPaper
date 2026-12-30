@@ -1,5 +1,5 @@
 import AppKit
-import FlowPaperCore
+import JGLiveWallpaperCore
 import MetalKit
 
 /// 所有場景共用的 Metal 裝置與已編譯的管線。
@@ -24,7 +24,7 @@ final class SceneRenderer {
             pipelines[scene.id] = pipeline
             return pipeline
         } catch {
-            NSLog("FlowPaper：場景 %@ 編譯失敗：%@", scene.id, String(describing: error))
+            NSLog("JGLiveWallpaper：場景 %@ 編譯失敗：%@", scene.id, String(describing: error))
             return nil
         }
     }

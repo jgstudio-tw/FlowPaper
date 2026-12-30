@@ -3,12 +3,12 @@ using System.Text.Json.Nodes;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-namespace FlowPaper;
+namespace JGLiveWallpaper;
 
 /// <summary>建立共用同一個瀏覽器程序的 WebView2。</summary>
 internal static class Browser
 {
-    private const string AppHost = "app.flowpaper.example";
+    private const string AppHost = "app.jgstudio.example";
     private static Task<CoreWebView2Environment>? environment;
 
     public static async Task LoadAsync(WebView2 view, string page)
@@ -23,7 +23,7 @@ internal static class Browser
 
         var core = view.CoreWebView2;
         core.SetVirtualHostNameToFolderMapping(AppHost, Storage.Web, CoreWebView2HostResourceAccessKind.DenyCors);
-        core.SetVirtualHostNameToFolderMapping("videos.flowpaper.example", Storage.Videos, CoreWebView2HostResourceAccessKind.DenyCors);
+        core.SetVirtualHostNameToFolderMapping("videos.jgstudio.example", Storage.Videos, CoreWebView2HostResourceAccessKind.DenyCors);
         core.Settings.AreDefaultContextMenusEnabled = false;
         core.Settings.AreBrowserAcceleratorKeysEnabled = false;
         core.Settings.AreDevToolsEnabled = false;

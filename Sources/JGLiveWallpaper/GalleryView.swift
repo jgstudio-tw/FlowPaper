@@ -1,4 +1,4 @@
-import FlowPaperCore
+import JGLiveWallpaperCore
 import SwiftUI
 
 struct GalleryView: View {

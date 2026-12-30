@@ -44,8 +44,8 @@
   "關於": "關於",
   "版本": "版本",
   "在 Finder 中顯示影片資料夾": "在 Finder 中顯示影片資料夾",
-  "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 FlowPaper。": "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 FlowPaper。",
-  "請先把 FlowPaper 移到「應用程式」資料夾再開啟這個選項。": "請先把 FlowPaper 移到「應用程式」資料夾再開啟這個選項。",
+  "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 JG Studio Live Wallpaper。": "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 JG Studio Live Wallpaper。",
+  "請先把 JG Studio Live Wallpaper 移到「應用程式」資料夾再開啟這個選項。": "請先把 JG Studio Live Wallpaper 移到「應用程式」資料夾再開啟這個選項。",
   "已啟用，下次開機登入後會自動執行。": "已啟用，下次開機登入後會自動執行。",
   "未啟用，開機後需要手動打開。": "未啟用，開機後需要手動打開。",
   "發生問題": "發生問題",
@@ -75,7 +75,7 @@
   "移到資源回收筒": "移到資源回收筒",
   "無法播放這支影片，請轉成 H.264 的 MP4 後再試：%@": "無法播放這支影片，請轉成 H.264 的 MP4 後再試：%@",
   "只支援 MP4、M4V、MOV、WebM 格式：%@": "只支援 MP4、M4V、MOV、WebM 格式：%@",
-  "FlowPaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？": "FlowPaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？"
+  "JG Studio Live Wallpaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？": "JG Studio Live Wallpaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？"
  },
  "zh-Hans": {
   "播放中": "播放中",
@@ -122,8 +122,8 @@
   "關於": "关于",
   "版本": "版本",
   "在 Finder 中顯示影片資料夾": "在访达中显示视频文件夹",
-  "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 FlowPaper。": "macOS 尚未允许。请在“系统设置 > 通用 > 登录项”中打开 FlowPaper。",
-  "請先把 FlowPaper 移到「應用程式」資料夾再開啟這個選項。": "请先将 FlowPaper 移到“应用程序”文件夹，再打开此选项。",
+  "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 JG Studio Live Wallpaper。": "macOS 尚未允许。请在“系统设置 > 通用 > 登录项”中打开 JG Studio Live Wallpaper。",
+  "請先把 JG Studio Live Wallpaper 移到「應用程式」資料夾再開啟這個選項。": "请先将 JG Studio Live Wallpaper 移到“应用程序”文件夹，再打开此选项。",
   "已啟用，下次開機登入後會自動執行。": "已启用，下次开机登录后会自动运行。",
   "未啟用，開機後需要手動打開。": "未启用，开机后需要手动打开。",
   "發生問題": "出现问题",
@@ -153,7 +153,7 @@
   "移到資源回收筒": "移到回收站",
   "無法播放這支影片，請轉成 H.264 的 MP4 後再試：%@": "无法播放此视频，请转换为 H.264 的 MP4 后重试：%@",
   "只支援 MP4、M4V、MOV、WebM 格式：%@": "仅支持 MP4、M4V、MOV、WebM 格式：%@",
-  "FlowPaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？": "FlowPaper 需要 Microsoft Edge WebView2 运行时。现在前往下载吗？"
+  "JG Studio Live Wallpaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？": "JG Studio Live Wallpaper 需要 Microsoft Edge WebView2 运行时。现在前往下载吗？"
  },
  "en": {
   "播放中": "Playing",
@@ -200,10 +200,10 @@
   "關於": "About",
   "版本": "Version",
   "在 Finder 中顯示影片資料夾": "Show Video Folder in Finder",
-  "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 FlowPaper。": "Not allowed by macOS yet. Turn on FlowPaper in System Settings > General > Login Items.",
-  "請先把 FlowPaper 移到「應用程式」資料夾再開啟這個選項。": "Move FlowPaper to the Applications folder before turning this on.",
-  "已啟用，下次開機登入後會自動執行。": "On. FlowPaper will open the next time you log in.",
-  "未啟用，開機後需要手動打開。": "Off. You need to open FlowPaper yourself after startup.",
+  "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 JG Studio Live Wallpaper。": "Not allowed by macOS yet. Turn on JG Studio Live Wallpaper in System Settings > General > Login Items.",
+  "請先把 JG Studio Live Wallpaper 移到「應用程式」資料夾再開啟這個選項。": "Move JG Studio Live Wallpaper to the Applications folder before turning this on.",
+  "已啟用，下次開機登入後會自動執行。": "On. JG Studio Live Wallpaper will open the next time you log in.",
+  "未啟用，開機後需要手動打開。": "Off. You need to open JG Studio Live Wallpaper yourself after startup.",
   "發生問題": "Something Went Wrong",
   "好": "OK",
   "桌布": "Wallpapers",
@@ -222,8 +222,8 @@
   "城市夜雨": "City Rain",
   "螢火山谷": "Firefly Valley",
   "登入 Windows 時自動啟動": "Open when I sign in to Windows",
-  "已啟用，下次登入 Windows 時會自動執行。": "On. FlowPaper will open the next time you sign in.",
-  "未啟用，需要手動打開。": "Off. You need to open FlowPaper yourself.",
+  "已啟用，下次登入 Windows 時會自動執行。": "On. JG Studio Live Wallpaper will open the next time you sign in.",
+  "未啟用，需要手動打開。": "Off. You need to open JG Studio Live Wallpaper yourself.",
   "在檔案總管中顯示影片資料夾": "Show Video Folder in File Explorer",
   "省電模式時": "In battery saver",
   "省電模式，已暫停": "Paused: battery saver",
@@ -231,7 +231,7 @@
   "移到資源回收筒": "Move to Recycle Bin",
   "無法播放這支影片，請轉成 H.264 的 MP4 後再試：%@": "Can’t play this video. Convert it to an H.264 MP4 and try again: %@",
   "只支援 MP4、M4V、MOV、WebM 格式：%@": "Only MP4, M4V, MOV and WebM files are supported: %@",
-  "FlowPaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？": "FlowPaper needs the Microsoft Edge WebView2 Runtime. Go to the download page now?"
+  "JG Studio Live Wallpaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？": "JG Studio Live Wallpaper needs the Microsoft Edge WebView2 Runtime. Go to the download page now?"
  },
  "ja": {
   "播放中": "再生中",
@@ -278,8 +278,8 @@
   "關於": "情報",
   "版本": "バージョン",
   "在 Finder 中顯示影片資料夾": "ビデオフォルダをFinderに表示",
-  "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 FlowPaper。": "macOSでまだ許可されていません。「システム設定」>「一般」>「ログイン項目」でFlowPaperをオンにしてください。",
-  "請先把 FlowPaper 移到「應用程式」資料夾再開啟這個選項。": "オンにする前に、FlowPaperを「アプリケーション」フォルダに移動してください。",
+  "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 JG Studio Live Wallpaper。": "macOSでまだ許可されていません。「システム設定」>「一般」>「ログイン項目」でJG Studio Live Wallpaperをオンにしてください。",
+  "請先把 JG Studio Live Wallpaper 移到「應用程式」資料夾再開啟這個選項。": "オンにする前に、JG Studio Live Wallpaperを「アプリケーション」フォルダに移動してください。",
   "已啟用，下次開機登入後會自動執行。": "オン。次回ログイン時に自動的に開きます。",
   "未啟用，開機後需要手動打開。": "オフ。起動後に手動で開く必要があります。",
   "發生問題": "問題が発生しました",
@@ -309,7 +309,7 @@
   "移到資源回收筒": "ごみ箱に移動",
   "無法播放這支影片，請轉成 H.264 的 MP4 後再試：%@": "このビデオを再生できません。H.264のMP4に変換してからやり直してください：%@",
   "只支援 MP4、M4V、MOV、WebM 格式：%@": "対応形式はMP4、M4V、MOV、WebMのみです：%@",
-  "FlowPaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？": "FlowPaperにはMicrosoft Edge WebView2ランタイムが必要です。ダウンロードページを開きますか？"
+  "JG Studio Live Wallpaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？": "JG Studio Live WallpaperにはMicrosoft Edge WebView2ランタイムが必要です。ダウンロードページを開きますか？"
  },
  "ko": {
   "播放中": "재생 중",
@@ -356,8 +356,8 @@
   "關於": "정보",
   "版本": "버전",
   "在 Finder 中顯示影片資料夾": "Finder에서 비디오 폴더 보기",
-  "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 FlowPaper。": "아직 macOS에서 허용되지 않았습니다. 시스템 설정 > 일반 > 로그인 항목에서 FlowPaper를 켜십시오.",
-  "請先把 FlowPaper 移到「應用程式」資料夾再開啟這個選項。": "이 옵션을 켜기 전에 FlowPaper를 응용 프로그램 폴더로 옮기십시오.",
+  "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 JG Studio Live Wallpaper。": "아직 macOS에서 허용되지 않았습니다. 시스템 설정 > 일반 > 로그인 항목에서 JG Studio Live Wallpaper를 켜십시오.",
+  "請先把 JG Studio Live Wallpaper 移到「應用程式」資料夾再開啟這個選項。": "이 옵션을 켜기 전에 JG Studio Live Wallpaper를 응용 프로그램 폴더로 옮기십시오.",
   "已啟用，下次開機登入後會自動執行。": "켜짐. 다음 로그인 시 자동으로 열립니다.",
   "未啟用，開機後需要手動打開。": "꺼짐. 시동 후 직접 열어야 합니다.",
   "發生問題": "문제가 발생했습니다",
@@ -387,7 +387,7 @@
   "移到資源回收筒": "휴지통으로 이동",
   "無法播放這支影片，請轉成 H.264 的 MP4 後再試：%@": "이 비디오를 재생할 수 없습니다. H.264 MP4로 변환한 후 다시 시도하세요: %@",
   "只支援 MP4、M4V、MOV、WebM 格式：%@": "MP4, M4V, MOV, WebM 형식만 지원합니다: %@",
-  "FlowPaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？": "FlowPaper를 사용하려면 Microsoft Edge WebView2 런타임이 필요합니다. 다운로드 페이지로 이동할까요?"
+  "JG Studio Live Wallpaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？": "JG Studio Live Wallpaper를 사용하려면 Microsoft Edge WebView2 런타임이 필요합니다. 다운로드 페이지로 이동할까요?"
  },
  "es": {
   "播放中": "Reproduciendo",
@@ -434,10 +434,10 @@
   "關於": "Acerca de",
   "版本": "Versión",
   "在 Finder 中顯示影片資料夾": "Mostrar carpeta de vídeos en el Finder",
-  "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 FlowPaper。": "macOS aún no lo permite. Activa FlowPaper en Ajustes del Sistema > General > Ítems de inicio.",
-  "請先把 FlowPaper 移到「應用程式」資料夾再開啟這個選項。": "Mueve FlowPaper a la carpeta Aplicaciones antes de activar esta opción.",
-  "已啟用，下次開機登入後會自動執行。": "Activado. FlowPaper se abrirá la próxima vez que inicies sesión.",
-  "未啟用，開機後需要手動打開。": "Desactivado. Tendrás que abrir FlowPaper manualmente.",
+  "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 JG Studio Live Wallpaper。": "macOS aún no lo permite. Activa JG Studio Live Wallpaper en Ajustes del Sistema > General > Ítems de inicio.",
+  "請先把 JG Studio Live Wallpaper 移到「應用程式」資料夾再開啟這個選項。": "Mueve JG Studio Live Wallpaper a la carpeta Aplicaciones antes de activar esta opción.",
+  "已啟用，下次開機登入後會自動執行。": "Activado. JG Studio Live Wallpaper se abrirá la próxima vez que inicies sesión.",
+  "未啟用，開機後需要手動打開。": "Desactivado. Tendrás que abrir JG Studio Live Wallpaper manualmente.",
   "發生問題": "Se ha producido un problema",
   "好": "Aceptar",
   "桌布": "Fondos",
@@ -456,8 +456,8 @@
   "城市夜雨": "Lluvia en la ciudad",
   "螢火山谷": "Valle de luciérnagas",
   "登入 Windows 時自動啟動": "Abrir al iniciar sesión en Windows",
-  "已啟用，下次登入 Windows 時會自動執行。": "Activado. FlowPaper se abrirá la próxima vez que inicies sesión.",
-  "未啟用，需要手動打開。": "Desactivado. Tendrás que abrir FlowPaper manualmente.",
+  "已啟用，下次登入 Windows 時會自動執行。": "Activado. JG Studio Live Wallpaper se abrirá la próxima vez que inicies sesión.",
+  "未啟用，需要手動打開。": "Desactivado. Tendrás que abrir JG Studio Live Wallpaper manualmente.",
   "在檔案總管中顯示影片資料夾": "Mostrar carpeta de vídeos en el Explorador",
   "省電模式時": "Con el ahorro de batería",
   "省電模式，已暫停": "En pausa: ahorro de batería",
@@ -465,7 +465,7 @@
   "移到資源回收筒": "Mover a la Papelera de reciclaje",
   "無法播放這支影片，請轉成 H.264 的 MP4 後再試：%@": "No se puede reproducir este vídeo. Conviértelo a MP4 H.264 e inténtalo de nuevo: %@",
   "只支援 MP4、M4V、MOV、WebM 格式：%@": "Solo se admiten archivos MP4, M4V, MOV y WebM: %@",
-  "FlowPaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？": "FlowPaper necesita Microsoft Edge WebView2 Runtime. ¿Ir a la página de descarga?"
+  "JG Studio Live Wallpaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？": "JG Studio Live Wallpaper necesita Microsoft Edge WebView2 Runtime. ¿Ir a la página de descarga?"
  },
  "fr": {
   "播放中": "Lecture en cours",
@@ -512,10 +512,10 @@
   "關於": "À propos",
   "版本": "Version",
   "在 Finder 中顯示影片資料夾": "Afficher le dossier des vidéos dans le Finder",
-  "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 FlowPaper。": "Pas encore autorisé par macOS. Activez FlowPaper dans Réglages Système > Général > Ouverture.",
-  "請先把 FlowPaper 移到「應用程式」資料夾再開啟這個選項。": "Placez FlowPaper dans le dossier Applications avant d’activer cette option.",
-  "已啟用，下次開機登入後會自動執行。": "Activé. FlowPaper s’ouvrira à votre prochaine connexion.",
-  "未啟用，開機後需要手動打開。": "Désactivé. Vous devrez ouvrir FlowPaper vous-même.",
+  "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 JG Studio Live Wallpaper。": "Pas encore autorisé par macOS. Activez JG Studio Live Wallpaper dans Réglages Système > Général > Ouverture.",
+  "請先把 JG Studio Live Wallpaper 移到「應用程式」資料夾再開啟這個選項。": "Placez JG Studio Live Wallpaper dans le dossier Applications avant d’activer cette option.",
+  "已啟用，下次開機登入後會自動執行。": "Activé. JG Studio Live Wallpaper s’ouvrira à votre prochaine connexion.",
+  "未啟用，開機後需要手動打開。": "Désactivé. Vous devrez ouvrir JG Studio Live Wallpaper vous-même.",
   "發生問題": "Un problème est survenu",
   "好": "OK",
   "桌布": "Fonds d’écran",
@@ -534,8 +534,8 @@
   "城市夜雨": "Pluie nocturne en ville",
   "螢火山谷": "Vallée des lucioles",
   "登入 Windows 時自動啟動": "Ouvrir à la connexion à Windows",
-  "已啟用，下次登入 Windows 時會自動執行。": "Activé. FlowPaper s’ouvrira à votre prochaine connexion.",
-  "未啟用，需要手動打開。": "Désactivé. Vous devrez ouvrir FlowPaper vous-même.",
+  "已啟用，下次登入 Windows 時會自動執行。": "Activé. JG Studio Live Wallpaper s’ouvrira à votre prochaine connexion.",
+  "未啟用，需要手動打開。": "Désactivé. Vous devrez ouvrir JG Studio Live Wallpaper vous-même.",
   "在檔案總管中顯示影片資料夾": "Afficher le dossier des vidéos dans l’Explorateur",
   "省電模式時": "En économiseur de batterie",
   "省電模式，已暫停": "En pause : économiseur de batterie",
@@ -543,7 +543,7 @@
   "移到資源回收筒": "Placer dans la Corbeille",
   "無法播放這支影片，請轉成 H.264 的 MP4 後再試：%@": "Impossible de lire cette vidéo. Convertissez-la en MP4 H.264, puis réessayez : %@",
   "只支援 MP4、M4V、MOV、WebM 格式：%@": "Seuls les fichiers MP4, M4V, MOV et WebM sont pris en charge : %@",
-  "FlowPaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？": "FlowPaper nécessite le runtime Microsoft Edge WebView2. Ouvrir la page de téléchargement ?"
+  "JG Studio Live Wallpaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？": "JG Studio Live Wallpaper nécessite le runtime Microsoft Edge WebView2. Ouvrir la page de téléchargement ?"
  },
  "de": {
   "播放中": "Wird abgespielt",
@@ -590,10 +590,10 @@
   "關於": "Über",
   "版本": "Version",
   "在 Finder 中顯示影片資料夾": "Videoordner im Finder zeigen",
-  "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 FlowPaper。": "Von macOS noch nicht erlaubt. Aktiviere FlowPaper unter Systemeinstellungen > Allgemein > Anmeldeobjekte.",
-  "請先把 FlowPaper 移到「應用程式」資料夾再開啟這個選項。": "Bewege FlowPaper in den Ordner „Programme“, bevor du diese Option aktivierst.",
-  "已啟用，下次開機登入後會自動執行。": "Aktiviert. FlowPaper wird bei der nächsten Anmeldung geöffnet.",
-  "未啟用，開機後需要手動打開。": "Deaktiviert. Du musst FlowPaper nach dem Start selbst öffnen.",
+  "macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 JG Studio Live Wallpaper。": "Von macOS noch nicht erlaubt. Aktiviere JG Studio Live Wallpaper unter Systemeinstellungen > Allgemein > Anmeldeobjekte.",
+  "請先把 JG Studio Live Wallpaper 移到「應用程式」資料夾再開啟這個選項。": "Bewege JG Studio Live Wallpaper in den Ordner „Programme“, bevor du diese Option aktivierst.",
+  "已啟用，下次開機登入後會自動執行。": "Aktiviert. JG Studio Live Wallpaper wird bei der nächsten Anmeldung geöffnet.",
+  "未啟用，開機後需要手動打開。": "Deaktiviert. Du musst JG Studio Live Wallpaper nach dem Start selbst öffnen.",
   "發生問題": "Es ist ein Problem aufgetreten",
   "好": "OK",
   "桌布": "Hintergründe",
@@ -612,8 +612,8 @@
   "城市夜雨": "Regennacht in der Stadt",
   "螢火山谷": "Tal der Glühwürmchen",
   "登入 Windows 時自動啟動": "Beim Anmelden bei Windows öffnen",
-  "已啟用，下次登入 Windows 時會自動執行。": "Aktiviert. FlowPaper wird bei der nächsten Anmeldung geöffnet.",
-  "未啟用，需要手動打開。": "Deaktiviert. Du musst FlowPaper selbst öffnen.",
+  "已啟用，下次登入 Windows 時會自動執行。": "Aktiviert. JG Studio Live Wallpaper wird bei der nächsten Anmeldung geöffnet.",
+  "未啟用，需要手動打開。": "Deaktiviert. Du musst JG Studio Live Wallpaper selbst öffnen.",
   "在檔案總管中顯示影片資料夾": "Videoordner im Explorer anzeigen",
   "省電模式時": "Im Energiesparmodus",
   "省電模式，已暫停": "Pausiert: Energiesparmodus",
@@ -621,6 +621,6 @@
   "移到資源回收筒": "In den Papierkorb verschieben",
   "無法播放這支影片，請轉成 H.264 的 MP4 後再試：%@": "Dieses Video kann nicht abgespielt werden. Konvertiere es in ein H.264-MP4 und versuche es erneut: %@",
   "只支援 MP4、M4V、MOV、WebM 格式：%@": "Nur MP4-, M4V-, MOV- und WebM-Dateien werden unterstützt: %@",
-  "FlowPaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？": "FlowPaper benötigt die Microsoft Edge WebView2-Runtime. Jetzt zur Downloadseite?"
+  "JG Studio Live Wallpaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？": "JG Studio Live Wallpaper benötigt die Microsoft Edge WebView2-Runtime. Jetzt zur Downloadseite?"
  }
 }

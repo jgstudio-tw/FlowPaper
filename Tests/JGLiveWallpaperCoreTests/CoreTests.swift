@@ -1,5 +1,5 @@
 import XCTest
-@testable import FlowPaperCore
+@testable import JGLiveWallpaperCore
 
 final class CoreTests: XCTestCase {
     func testSettingsRoundTrip() throws {

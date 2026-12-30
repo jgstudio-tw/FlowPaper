@@ -33,9 +33,8 @@ jobs:
         shell: pwsh
         run: |
           dotnet publish windows -c Release -o out
-          $version = ([xml](Get-Content windows/FlowPaper.csproj)).Project.PropertyGroup.Version
           New-Item -ItemType Directory dist | Out-Null
-          Copy-Item out/FlowPaper.exe "dist/FlowPaper-$version-windows-x64.exe"
+          Copy-Item out/JGLiveWallpaper.exe dist/JG-Studio-Live-Wallpaper-windows.exe
       - name: Smoke test
         shell: pwsh
         run: ./windows/smoke-test.ps1 -Exe (Get-Item dist/*.exe).FullName
@@ -66,7 +65,7 @@ jobs:
       # 從 GitHub 網頁發佈時版本已經存在，只需附上檔案。
       - run: |
           gh release view "$GITHUB_REF_NAME" ||
-            gh release create "$GITHUB_REF_NAME" --title "FlowPaper $GITHUB_REF_NAME" --generate-notes
+            gh release create "$GITHUB_REF_NAME" --title "JG Studio Live Wallpaper $GITHUB_REF_NAME" --generate-notes
           gh release upload "$GITHUB_REF_NAME" ./*.dmg ./*.exe --clobber
         env:
           GH_TOKEN: ${{ github.token }}

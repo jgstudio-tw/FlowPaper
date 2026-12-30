@@ -1,5 +1,5 @@
 import XCTest
-@testable import FlowPaperCore
+@testable import JGLiveWallpaperCore
 
 /// 確認每種語言都有 App 用到的所有文字，且沒有多餘或重複的項目。
 final class LocalizationTests: XCTestCase {
@@ -15,7 +15,7 @@ final class LocalizationTests: XCTestCase {
 
     func testEveryLanguageIsComplete() throws {
         let files = FileManager.default
-        let sources = root.appendingPathComponent("Sources/FlowPaper")
+        let sources = root.appendingPathComponent("Sources/JGLiveWallpaper")
         var used = Set(WallpaperScene.all.map(\.name))
         for name in try files.contentsOfDirectory(atPath: sources.path) where name.hasSuffix(".swift") {
             let text = try String(contentsOf: sources.appendingPathComponent(name), encoding: .utf8)

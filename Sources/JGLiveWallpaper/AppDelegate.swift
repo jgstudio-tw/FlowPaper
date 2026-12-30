@@ -1,6 +1,6 @@
 import AppKit
 import Combine
-import FlowPaperCore
+import JGLiveWallpaperCore
 import SwiftUI
 
 @MainActor
@@ -42,7 +42,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     private func updateIcon(paused: Bool) {
         let image = NSImage(systemSymbolName: paused ? "pause.rectangle" : "sparkles.rectangle.stack",
-                            accessibilityDescription: "FlowPaper")
+                            accessibilityDescription: "JG Studio Live Wallpaper")
         image?.isTemplate = true
         statusItem?.button?.image = image
     }

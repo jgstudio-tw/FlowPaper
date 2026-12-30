@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
-    <key>CFBundleExecutable</key><string>FlowPaper</string>
+    <key>CFBundleExecutable</key><string>JGLiveWallpaper</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
-    <key>CFBundleIdentifier</key><string>app.flowpaper.FlowPaper</string>
-    <key>CFBundleName</key><string>FlowPaper</string>
+    <key>CFBundleIdentifier</key><string>io.github.jgstudio-tw.LiveWallpaper</string>
+    <key>CFBundleName</key><string>JG Studio Live Wallpaper</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>1.2.0</string>
-    <key>CFBundleVersion</key><string>3</string>
+    <key>CFBundleShortVersionString</key><string>1.3.0</string>
+    <key>CFBundleVersion</key><string>4</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
     <key>LSMinimumSystemVersion</key><string>13.0</string>
     <key>LSUIElement</key><true/>

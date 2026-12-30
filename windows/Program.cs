@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace FlowPaper;
+namespace JGLiveWallpaper;
 
 internal static class Program
 {
@@ -10,7 +10,7 @@ internal static class Program
     [STAThread]
     private static void Main(string[] arguments)
     {
-        using var mutex = new Mutex(true, @"Local\FlowPaper.SingleInstance", out var isFirst);
+        using var mutex = new Mutex(true, @"Local\JGLiveWallpaper.SingleInstance", out var isFirst);
         if (!isFirst)
         {
             // 已在執行：請它顯示設定視窗後結束。

@@ -15,7 +15,7 @@ LANGUAGES = ["zh-Hans", "en", "ja", "ko", "es", "fr", "de"]
 
 
 def scenes():
-    source = (ROOT / "Sources/FlowPaperCore/Scenes.swift").read_text("utf-8")
+    source = (ROOT / "Sources/JGLiveWallpaperCore/Scenes.swift").read_text("utf-8")
 
     def literal(name):
         text = re.search(rf'static let {name} = """\n(.*?)\n    """', source, re.S).group(1)

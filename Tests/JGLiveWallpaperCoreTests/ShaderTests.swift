@@ -1,7 +1,7 @@
 #if canImport(Metal)
 import Metal
 import XCTest
-@testable import FlowPaperCore
+@testable import JGLiveWallpaperCore
 
 final class ShaderTests: XCTestCase {
     func testAllScenesCompile() throws {

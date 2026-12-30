@@ -25,6 +25,13 @@ function Compare-Screenshots($a, $b) {
     return $changed / $a.Count
 }
 
+# 模擬裝過 1.2 以前的版本（FlowPaper），第一次執行後資料應轉移過來
+$runKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
+New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\FlowPaper\Videos" | Out-Null
+Set-Content "$env:LOCALAPPDATA\FlowPaper\Videos\old.mp4" "old"
+New-Item "HKCU:\Software\FlowPaper" -Force | Out-Null
+Set-ItemProperty $runKey FlowPaper "old.exe"
+
 $shell = New-Object -ComObject Shell.Application
 $shell.MinimizeAll()
 Start-Sleep 2
@@ -42,7 +49,9 @@ $replaced = Compare-Screenshots $before $first
 $moving = Compare-Screenshots $first $second
 $colors = [System.Collections.Generic.HashSet[int]]::new($first).Count
 Write-Host "取代原桌布：$($replaced.ToString('P0'))，3 秒後變化：$($moving.ToString('P0'))，顏色數：$colors"
-$run = (Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run").FlowPaper
+$run = (Get-ItemProperty $runKey).JGLiveWallpaper
+$migrated = (Test-Path "$env:LOCALAPPDATA\JG Studio Live Wallpaper\Videos\old.mp4") -and -not (Get-ItemProperty $runKey).FlowPaper
+Write-Host "舊版資料已轉移：$migrated"
 Write-Host "自動啟動：$run"
 Stop-Process -Id $process.Id
 
@@ -65,3 +74,4 @@ if (-not $shown) { throw "再次執行時沒有顯示設定" }
 if (-not $run) { throw "沒有註冊自動啟動" }
 if ($replaced -lt 0.6 -or $colors -lt 100) { throw "桌布沒有顯示在桌面上" }
 if ($moving -lt 0.05) { throw "桌布沒有在動" }
+if (-not $migrated) { throw "舊版資料沒有轉移" }

@@ -1,4 +1,4 @@
-import FlowPaperCore
+import JGLiveWallpaperCore
 import ServiceManagement
 import SwiftUI
 
@@ -99,10 +99,10 @@ struct GeneralOptionsView: View {
 
     private var loginDetail: String {
         if model.loginStatus == .requiresApproval {
-            return L("macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 FlowPaper。")
+            return L("macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 JG Studio Live Wallpaper。")
         }
         if !model.isInstalled {
-            return L("請先把 FlowPaper 移到「應用程式」資料夾再開啟這個選項。")
+            return L("請先把 JG Studio Live Wallpaper 移到「應用程式」資料夾再開啟這個選項。")
         }
         return model.loginStatus == .enabled ? L("已啟用，下次開機登入後會自動執行。") : L("未啟用，開機後需要手動打開。")
     }

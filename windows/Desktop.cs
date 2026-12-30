@@ -1,6 +1,6 @@
-using static FlowPaper.Native;
+using static JGLiveWallpaper.Native;
 
-namespace FlowPaper;
+namespace JGLiveWallpaper;
 
 /// <summary>把視窗嵌到桌面圖示後方，並判斷桌面是否被遮住。</summary>
 internal static class Desktop

@@ -1,6 +1,6 @@
 import AVFoundation
 import AppKit
-import FlowPaperCore
+import JGLiveWallpaperCore
 
 /// 無縫循環播放影片。
 final class VideoContentView: NSView, WallpaperContent {

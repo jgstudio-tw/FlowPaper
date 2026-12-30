@@ -1,5 +1,5 @@
 import AppKit
-import FlowPaperCore
+import JGLiveWallpaperCore
 import SwiftUI
 
 /// 桌布預覽。不播放時顯示靜止畫面，只有需要動態的地方才耗用 GPU。

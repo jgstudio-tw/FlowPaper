@@ -1,13 +1,13 @@
 using System.Runtime.InteropServices;
-using static FlowPaper.Native;
+using static JGLiveWallpaper.Native;
 
-namespace FlowPaper;
+namespace JGLiveWallpaper;
 
 /// <summary>隱藏視窗，接收檔案總管重啟、螢幕開關與「再次開啟 App」的訊息。
 /// 不用 Form：它的隱藏視窗有擁有者，收不到系統廣播。</summary>
 internal sealed class ShellListener : NativeWindow, IDisposable
 {
-    public static readonly uint ShowMessage = RegisterWindowMessageW("FlowPaper.ShowSettings");
+    public static readonly uint ShowMessage = RegisterWindowMessageW("JGLiveWallpaper.ShowSettings");
     private static readonly uint TaskbarCreatedMessage = RegisterWindowMessageW("TaskbarCreated");
 
     public event Action? TaskbarCreated;
@@ -16,7 +16,7 @@ internal sealed class ShellListener : NativeWindow, IDisposable
 
     public ShellListener()
     {
-        CreateHandle(new CreateParams { Caption = "FlowPaper" });
+        CreateHandle(new CreateParams { Caption = "JGLiveWallpaper" });
         var setting = GUID_CONSOLE_DISPLAY_STATE;
         RegisterPowerSettingNotification(Handle, ref setting, 0);
     }

@@ -1,6 +1,6 @@
 'use strict';
 
-const VIDEO_HOST = 'https://videos.flowpaper.example/';
+const VIDEO_HOST = 'https://videos.jgstudio.example/';
 const videoURL = file => VIDEO_HOST + encodeURIComponent(file);
 
 /** 以 WebGL 繪製內建場景。一個 SceneGL 對應一個 canvas，可在場景間切換。 */

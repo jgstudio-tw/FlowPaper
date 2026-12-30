@@ -1,7 +1,7 @@
 using System.Text.Json.Nodes;
 using Microsoft.Web.WebView2.WinForms;
 
-namespace FlowPaper;
+namespace JGLiveWallpaper;
 
 /// <summary>單一螢幕的桌布視窗，位於桌面圖示後方。</summary>
 internal sealed class WallpaperWindow : Form

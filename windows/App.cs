@@ -4,9 +4,9 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Win32;
-using static FlowPaper.Localization;
+using static JGLiveWallpaper.Localization;
 
-namespace FlowPaper;
+namespace JGLiveWallpaper;
 
 /// <summary>App 主體：系統匣圖示、桌布視窗、設定視窗與播放狀態。</summary>
 internal sealed class App : ApplicationContext
@@ -32,7 +32,7 @@ internal sealed class App : ApplicationContext
         listener.DisplayStateChanged += isOff => { displayOff = isOff; Refresh(); };
         listener.ShowRequested += ShowSettings;
 
-        tray = new NotifyIcon { Icon = icon, Text = "FlowPaper", Visible = true, ContextMenuStrip = new ContextMenuStrip() };
+        tray = new NotifyIcon { Icon = icon, Text = "JG Studio Live Wallpaper", Visible = true, ContextMenuStrip = new ContextMenuStrip() };
         tray.MouseClick += (_, e) => { if (e.Button == MouseButtons.Left) ShowSettings(); };
         tray.ContextMenuStrip.Opening += (_, e) => { BuildMenu(); e.Cancel = false; };
 
@@ -114,8 +114,8 @@ internal sealed class App : ApplicationContext
         {
             if (exiting) return;
             exiting = true;
-            var answer = MessageBox.Show(L("FlowPaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？"),
-                "FlowPaper", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+            var answer = MessageBox.Show(L("JG Studio Live Wallpaper 需要 Microsoft Edge WebView2 執行階段。要現在前往下載嗎？"),
+                "JG Studio Live Wallpaper", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
             if (answer == DialogResult.Yes) Open("https://developer.microsoft.com/microsoft-edge/webview2/");
             ExitThread();
         }

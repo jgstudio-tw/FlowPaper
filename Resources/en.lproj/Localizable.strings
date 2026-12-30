@@ -42,10 +42,10 @@
 "關於" = "About";
 "版本" = "Version";
 "在 Finder 中顯示影片資料夾" = "Show Video Folder in Finder";
-"macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 FlowPaper。" = "Not allowed by macOS yet. Turn on FlowPaper in System Settings > General > Login Items.";
-"請先把 FlowPaper 移到「應用程式」資料夾再開啟這個選項。" = "Move FlowPaper to the Applications folder before turning this on.";
-"已啟用，下次開機登入後會自動執行。" = "On. FlowPaper will open the next time you log in.";
-"未啟用，開機後需要手動打開。" = "Off. You need to open FlowPaper yourself after startup.";
+"macOS 尚未允許。請在「系統設定 > 一般 > 登入項目」中開啟 JG Studio Live Wallpaper。" = "Not allowed by macOS yet. Turn on JG Studio Live Wallpaper in System Settings > General > Login Items.";
+"請先把 JG Studio Live Wallpaper 移到「應用程式」資料夾再開啟這個選項。" = "Move JG Studio Live Wallpaper to the Applications folder before turning this on.";
+"已啟用，下次開機登入後會自動執行。" = "On. JG Studio Live Wallpaper will open the next time you log in.";
+"未啟用，開機後需要手動打開。" = "Off. You need to open JG Studio Live Wallpaper yourself after startup.";
 "發生問題" = "Something Went Wrong";
 "好" = "OK";
 "桌布" = "Wallpapers";

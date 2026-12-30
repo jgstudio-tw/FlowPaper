@@ -1,4 +1,4 @@
-import FlowPaperCore
+import JGLiveWallpaperCore
 import SwiftUI
 
 /// 點選選單列圖示後出現的面板。
