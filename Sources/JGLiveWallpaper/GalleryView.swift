@@ -21,7 +21,7 @@ struct GalleryView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 header
-                currentWallpaper
+                if model.displays.count > 1 { DisplayMap(model: model) } else { currentWallpaper }
                 if showsScenes {
                     if showsVideos { sectionTitle(L("內建場景")) }
                     LazyVGrid(columns: columns, spacing: 16) {
@@ -53,19 +53,7 @@ struct GalleryView: View {
     }
 
     private var header: some View {
-        HStack(spacing: 12) {
-            Text(title).font(.largeTitle.bold())
-            Spacer()
-            if model.displays.count > 1 {
-                Picker(L("套用到"), selection: $model.target) {
-                    Text(L("所有螢幕")).tag("")
-                    ForEach(model.displays) { display in
-                        Text(display.name).tag(display.id)
-                    }
-                }
-                .fixedSize()
-            }
-        }
+        Text(title).font(.largeTitle.bold())
     }
 
     private var currentWallpaper: some View {

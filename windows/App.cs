@@ -189,7 +189,11 @@ internal sealed class App : ApplicationContext
             ["displays"] = new JsonArray([.. screens.Select((screen, index) => new JsonObject
             {
                 ["id"] = screen.DeviceName,
-                ["name"] = $"{index + 1} ({screen.Bounds.Width} × {screen.Bounds.Height})",
+                ["name"] = L("螢幕 %@", $"{index + 1}"),
+                ["x"] = screen.Bounds.X,
+                ["y"] = screen.Bounds.Y,
+                ["width"] = screen.Bounds.Width,
+                ["height"] = screen.Bounds.Height,
             })]),
             ["settings"] = settings.ToJson(),
         });

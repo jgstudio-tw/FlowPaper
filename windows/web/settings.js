@@ -1,7 +1,7 @@
 'use strict';
 
 const post = message => chrome.webview.postMessage(message);
-const L = key => state.strings[key] ?? key;
+const L = (key, argument = '') => (state.strings[key] ?? key).replace('%@', argument);
 const $ = selector => document.querySelector(selector);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -95,17 +95,43 @@ function card(wallpaper) {
   selected ? h('div', { className: 'check' }, icon('check')) : null);
 }
 
-function gallery(title, showsScenes, showsVideos) {
-  const picker = state.displays.length > 1 && h('select', {
-    ariaLabel: L('套用到'), onchange: event => { target = event.target.value; render(); },
-  }, h('option', { value: '' }, L('所有螢幕')),
-  ...state.displays.map(display => h('option', { value: display.id }, display.name)));
-  if (picker) picker.value = target;
+/** 依實際排列畫出每個螢幕，點選後就能單獨更換它的桌布。 */
+function displayMap() {
+  const { displays } = state;
+  const left = Math.min(...displays.map(d => d.x)), top = Math.min(...displays.map(d => d.y));
+  const width = Math.max(...displays.map(d => d.x + d.width)) - left;
+  const height = Math.max(...displays.map(d => d.y + d.height)) - top;
+  const percent = (value, total) => `${value / total * 100}%`;
+  const choose = id => { target = id; render(); };
+  const selected = displays.find(display => display.id === target);
 
+  const screens = displays.map(display => {
+    const wallpaper = wallpaperFor(display.id);
+    const position = `left:${percent(display.x - left, width)};top:${percent(display.y - top, height)};`
+      + `width:${percent(display.width, width)};height:${percent(display.height, height)}`;
+    return h('button', {
+      className: !target || display.id === target ? 'screen selected' : 'screen', style: position,
+      title: `${display.name} (${display.width} × ${display.height})`, ariaPressed: String(display.id === target),
+      onclick: () => choose(display.id),
+    }, h('div', {}, preview(wallpaper, !state.pauseReason),
+      h('div', { className: 'caption' }, h('b', {}, display.name), nameOf(wallpaper))));
+  });
+  return h('section', { className: 'displays' },
+    h('div', { className: 'stage', style: `--ratio:${width / height}` }, ...screens),
+    h('div', { className: 'target' },
+      h('p', {}, h('b', {}, selected ? L('正在設定：%@', selected.name) : L('正在設定：%@', L('所有螢幕'))),
+        L(selected ? '在下方選一張桌布，只會更換這個螢幕。' : '在下方選一張桌布，會套用到所有螢幕。點一下螢幕可以單獨設定。')),
+      selected ? h('button', { className: 'plain', onclick: () => choose('') }, L('選取所有螢幕')) : null,
+      selected ? h('button', {
+        className: 'primary', onclick: () => post({ type: 'assign', wallpaper: wallpaperFor(target), display: '' }),
+      }, L('全部螢幕都用這張')) : null));
+}
+
+function gallery(title, showsScenes, showsVideos) {
   const current = wallpaperFor(target || state.displays[0]?.id);
   const parts = [
-    h('header', {}, h('h1', {}, L(title)), picker ? h('span', {}, L('套用到')) : null, picker || null),
-    h('div', { className: 'hero' }, preview(current, !state.pauseReason),
+    h('header', {}, h('h1', {}, L(title))),
+    state.displays.length > 1 ? displayMap() : h('div', { className: 'hero' }, preview(current, !state.pauseReason),
       h('div', { className: 'caption' }, L('目前桌布'), h('b', {}, nameOf(current)))),
   ];
   if (showsScenes) {

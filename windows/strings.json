@@ -1,4 +1,5 @@
 {
+  "螢幕 %@": ["屏幕 %@", "Display %@", "ディスプレイ %@", "디스플레이 %@", "Pantalla %@", "Écran %@", "Bildschirm %@"],
   "登入 Windows 時自動啟動": ["登录 Windows 时自动启动", "Open when I sign in to Windows", "Windowsへのサインイン時に開く", "Windows 로그인 시 열기", "Abrir al iniciar sesión en Windows", "Ouvrir à la connexion à Windows", "Beim Anmelden bei Windows öffnen"],
   "已啟用，下次登入 Windows 時會自動執行。": ["已启用，下次登录 Windows 时会自动运行。", "On. JG Studio Live Wallpaper will open the next time you sign in.", "オン。次回サインイン時に自動的に開きます。", "켜짐. 다음 로그인 시 자동으로 열립니다.", "Activado. JG Studio Live Wallpaper se abrirá la próxima vez que inicies sesión.", "Activé. JG Studio Live Wallpaper s’ouvrira à votre prochaine connexion.", "Aktiviert. JG Studio Live Wallpaper wird bei der nächsten Anmeldung geöffnet."],
   "未啟用，需要手動打開。": ["未启用，需要手动打开。", "Off. You need to open JG Studio Live Wallpaper yourself.", "オフ。手動で開く必要があります。", "꺼짐. 직접 열어야 합니다.", "Desactivado. Tendrás que abrir JG Studio Live Wallpaper manualmente.", "Désactivé. Vous devrez ouvrir JG Studio Live Wallpaper vous-même.", "Deaktiviert. Du musst JG Studio Live Wallpaper selbst öffnen."],

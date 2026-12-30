@@ -18,7 +18,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
             window.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
             window.titlebarAppearsTransparent = true
             window.titleVisibility = .hidden
-            window.setContentSize(NSSize(width: 920, height: 660))
+            window.setContentSize(Self.initialSize())
             window.isReleasedWhenClosed = false
             window.delegate = self
             window.center()
@@ -26,6 +26,13 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         }
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
+    }
+
+    /// 約為螢幕可用範圍的七成，不小於 1000 × 700。
+    private static func initialSize() -> NSSize {
+        let area = NSScreen.main?.visibleFrame.size ?? NSSize(width: 1440, height: 900)
+        return NSSize(width: min(area.width, max(area.width * 0.7, 1000)),
+                      height: min(area.height, max(area.height * 0.7, 700)))
     }
 
     // 在「系統設定」核准登入項目後切回來時，更新狀態。

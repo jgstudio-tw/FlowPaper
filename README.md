@@ -1,5 +1,7 @@
 <div align="center">
 
+![JG Studio Live Wallpaper](docs/logo.jpg)
+
 # JG Studio Live Wallpaper
 
 **Mac 與 Windows 的動態桌布 · Live wallpapers for Mac and Windows**
@@ -66,7 +68,7 @@ JG Studio Live Wallpaper 是免安裝的單一執行檔。
 
 - **更換桌布**：點選單列（Mac）或系統匣（Windows）的圖示，選擇喜歡的桌布。
 - **使用自己的影片**：打開設定，把影片拖進視窗，或按「匯入影片」。Mac 支援 MP4、MOV、M4V；Windows 支援 MP4、WebM、M4V、MOV，建議使用 H.264 編碼的 MP4。
-- **每個螢幕不同桌布**：接上多個螢幕後，在「所有桌布」右上角選擇要套用到哪個螢幕。
+- **每個螢幕不同桌布**：接上多個螢幕後，「所有桌布」上方會依實際排列顯示每個螢幕。點一下螢幕，再選桌布，就只更換那一個；按「全部螢幕都用這張」可以一次統一。
 
 ### 常見問題
 
@@ -136,7 +138,7 @@ JG Studio Live Wallpaper is a single file with no installer.
 
 - **Change the wallpaper**: click the icon in the menu bar (Mac) or system tray (Windows) and pick one.
 - **Use your own video**: open Settings and drop a video into the window, or click Import Video. Mac supports MP4, MOV and M4V. Windows supports MP4, WebM, M4V and MOV; H.264 MP4 works best.
-- **A different wallpaper per display**: with more than one display connected, choose which one to change at the top right of All Wallpapers.
+- **A different wallpaper per display**: with more than one display connected, All Wallpapers shows them at the top, arranged as they are on your desk. Click a display, then pick a wallpaper to change only that one. Click Use on All Displays to make them all match.
 
 ### Questions
 
