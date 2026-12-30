@@ -30,6 +30,7 @@ $runKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
 New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\FlowPaper\Videos" | Out-Null
 Set-Content "$env:LOCALAPPDATA\FlowPaper\Videos\old.mp4" "old"
 New-Item "HKCU:\Software\FlowPaper" -Force | Out-Null
+if (-not (Test-Path $runKey)) { New-Item $runKey | Out-Null }
 Set-ItemProperty $runKey FlowPaper "old.exe"
 
 $shell = New-Object -ComObject Shell.Application

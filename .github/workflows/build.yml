@@ -9,7 +9,8 @@ permissions:
   contents: read
 jobs:
   mac:
-    runs-on: macos-latest
+    # Apple Silicon 的機器常常排不到；兩種機器都會做出通用版本。
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - run: swift test
