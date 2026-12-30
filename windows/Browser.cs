@@ -11,14 +11,14 @@ internal static class Browser
     private const string AppHost = "app.jgstudio.example";
     private static Task<CoreWebView2Environment>? environment;
 
-    public static async Task LoadAsync(WebView2 view, string page)
+    public static async Task LoadAsync(WebView2 view, string page, Color background)
     {
         environment ??= CoreWebView2Environment.CreateAsync(null, Storage.Browser, new CoreWebView2EnvironmentOptions
         {
             // 桌布永遠在其他視窗後方，不能讓瀏覽器自行判定被遮住而停止繪製；暫停由 App 控制。
             AdditionalBrowserArguments = "--autoplay-policy=no-user-gesture-required --disable-features=CalculateNativeWinOcclusion",
         });
-        view.DefaultBackgroundColor = Color.Black;
+        view.DefaultBackgroundColor = background; // 頁面載入前顯示的底色
         await view.EnsureCoreWebView2Async(await environment);
 
         var core = view.CoreWebView2;

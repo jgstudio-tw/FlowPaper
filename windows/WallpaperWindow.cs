@@ -28,7 +28,7 @@ internal sealed class WallpaperWindow : Form
 
     public async Task StartAsync()
     {
-        await Browser.LoadAsync(view, "wallpaper.html");
+        await Browser.LoadAsync(view, "wallpaper.html", Color.Black);
         view.CoreWebView2.ProcessFailed += (_, _) => Failed?.Invoke();
         view.CoreWebView2.WebMessageReceived += (_, _) =>
         {

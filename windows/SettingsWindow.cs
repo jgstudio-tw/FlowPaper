@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
+using Microsoft.Win32;
 
 namespace JGLiveWallpaper;
 
@@ -19,6 +20,9 @@ internal sealed class SettingsWindow : Form
         AutoScaleMode = AutoScaleMode.None; // 大小由 FitToScreen 依螢幕與縮放比例決定
         StartPosition = FormStartPosition.Manual;
         Location = Screen.FromPoint(Cursor.Position).WorkingArea.Location;
+        // 與 settings.css 的背景色一致，載入時不會閃爍
+        var usesLightTheme = Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "AppsUseLightTheme", 1) is not 0;
+        BackColor = usesLightTheme ? Color.White : Color.FromArgb(0x1e, 0x1e, 0x21);
         Controls.Add(view);
     }
 
@@ -42,7 +46,7 @@ internal sealed class SettingsWindow : Form
 
     public async Task StartAsync()
     {
-        await Browser.LoadAsync(view, "settings.html");
+        await Browser.LoadAsync(view, "settings.html", BackColor);
         view.CoreWebView2.ProcessFailed += (_, _) => BeginInvoke(Close);
         view.CoreWebView2.WebMessageReceived += OnMessage;
     }
