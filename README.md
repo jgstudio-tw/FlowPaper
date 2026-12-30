@@ -6,7 +6,7 @@
 
 **Mac 與 Windows 的動態桌布 · Live wallpapers for Mac and Windows**
 
-### [⬇ Windows 下載 Download](https://github.com/jgstudio-tw/FlowPaper/actions/runs/52790462427/artifacts/18258320083) · [⬇ Mac 下載 Download](https://github.com/jgstudio-tw/FlowPaper/releases/latest)
+### [⬇ Windows 下載 Download](../../releases/latest/download/JG-Studio-Live-Wallpaper-windows.exe) · [⬇ Mac 下載 Download](../../releases/latest/download/JG-Studio-Live-Wallpaper-mac.dmg)
 
 [中文說明](#中文說明) · [English](#english)
 
@@ -35,10 +35,8 @@ JG Studio Live Wallpaper 讓你的桌面動起來。可以選擇內建的六個�
 
 | 你的電腦 | 下載檔案 | 系統需求 |
 |---|---|---|
-| Mac | [Releases 頁面](https://github.com/jgstudio-tw/FlowPaper/releases/latest)的 `JG-Studio-Live-Wallpaper-mac.dmg` | macOS 13 以上，Apple Silicon 或 Intel |
-| Windows | [**windows.zip**](https://github.com/jgstudio-tw/FlowPaper/actions/runs/52790462427/artifacts/18258320083) | Windows 10 或 11（64 位元） |
-
-> 下載 windows.zip 前需要先登入 GitHub，否則會看到 404 頁面。
+| Mac | [**JG-Studio-Live-Wallpaper-mac.dmg**](../../releases/latest/download/JG-Studio-Live-Wallpaper-mac.dmg) | macOS 13 以上，Apple Silicon 或 Intel |
+| Windows | [**JG-Studio-Live-Wallpaper-windows.exe**](../../releases/latest/download/JG-Studio-Live-Wallpaper-windows.exe) | Windows 10 或 11（64 位元） |
 
 ### 在 Mac 上安裝
 
@@ -56,9 +54,8 @@ JG Studio Live Wallpaper 讓你的桌面動起來。可以選擇內建的六個�
 
 JG Studio Live Wallpaper 是免安裝的單一執行檔。
 
-1. 在下載的 `windows.zip` 上按右鍵，選「解壓縮全部」。
-2. 把裡面的 `JG-Studio-Live-Wallpaper-windows.exe` 移到你想長期存放的位置，例如「文件」資料夾。
-3. 按兩下執行，右下角的系統匣會出現它的圖示。
+1. 把下載的 `JG-Studio-Live-Wallpaper-windows.exe` 移到你想長期存放的位置，例如「文件」資料夾。
+2. 按兩下執行，右下角的系統匣會出現它的圖示。
 
 **出現「Windows 已保護您的電腦」？** 因為執行檔沒有付費的數位簽章。按「其他資訊」，再按「仍要執行」。
 
@@ -105,10 +102,8 @@ Choose the file for your computer. You don't need any developer tools.
 
 | Your computer | File | Requirements |
 |---|---|---|
-| Mac | `JG-Studio-Live-Wallpaper-mac.dmg` on the [Releases page](https://github.com/jgstudio-tw/FlowPaper/releases/latest) | macOS 13 or later, Apple silicon or Intel |
-| Windows | [**windows.zip**](https://github.com/jgstudio-tw/FlowPaper/actions/runs/52790462427/artifacts/18258320083) | Windows 10 or 11 (64-bit) |
-
-> Sign in to GitHub before downloading windows.zip, or you will see a 404 page.
+| Mac | [**JG-Studio-Live-Wallpaper-mac.dmg**](../../releases/latest/download/JG-Studio-Live-Wallpaper-mac.dmg) | macOS 13 or later, Apple silicon or Intel |
+| Windows | [**JG-Studio-Live-Wallpaper-windows.exe**](../../releases/latest/download/JG-Studio-Live-Wallpaper-windows.exe) | Windows 10 or 11 (64-bit) |
 
 ### Install on Mac
 
@@ -126,9 +121,8 @@ Choose the file for your computer. You don't need any developer tools.
 
 JG Studio Live Wallpaper is a single file with no installer.
 
-1. Right-click the downloaded `windows.zip` and choose **Extract All**.
-2. Move `JG-Studio-Live-Wallpaper-windows.exe` from it to somewhere you plan to keep it, such as your Documents folder.
-3. Double-click it. Its icon appears in the system tray at the bottom right.
+1. Move the downloaded `JG-Studio-Live-Wallpaper-windows.exe` to somewhere you plan to keep it, such as your Documents folder.
+2. Double-click it. Its icon appears in the system tray at the bottom right.
 
 **"Windows protected your PC"?** The file doesn't have a paid code-signing certificate. Click **More info**, then **Run anyway**.
 
