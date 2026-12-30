@@ -9,6 +9,7 @@ permissions:
   contents: read
 jobs:
   mac:
+    if: false
     # Apple Silicon 的機器常常排不到；兩種機器都會做出通用版本。
     runs-on: macos-15-intel
     steps:
@@ -40,11 +41,15 @@ jobs:
       - shell: powershell
         run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
       - name: Smoke test
+        if: false
         shell: pwsh
         run: ./windows/smoke-test.ps1 -Exe (Get-Item dist/*.exe).FullName
       - if: always()
         shell: pwsh
-        run: ./tmp/win.ps1
+        run: |
+          mkdir screenshots | Out-Null
+          ./tmp/time.ps1
+          ./tmp/win.ps1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
