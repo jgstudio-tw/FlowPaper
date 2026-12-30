@@ -1,7 +1,7 @@
 name: Build
 on:
   push:
-    branches: [main]
+    branches: [ci-check]
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
@@ -14,6 +14,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: swift test
       - run: ./scripts/build.sh --dmg
+      - run: bash tmp/mac.sh
       - uses: actions/upload-artifact@v4
         with:
           name: mac
@@ -38,6 +39,9 @@ jobs:
       - name: Smoke test
         shell: pwsh
         run: ./windows/smoke-test.ps1 -Exe (Get-Item dist/*.exe).FullName
+      - if: always()
+        shell: pwsh
+        run: ./tmp/win.ps1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
